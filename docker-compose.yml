@@ -1,0 +1,12 @@
+services:
+  mcsv-historia-clinica:
+    image: mcsv-historia-clinica:latest
+    container_name: mcsv-historia-clinica-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    # Permite al contenedor acceder a todos los servicios expuestos en tu máquina
+    network_mode: "host"
+    restart: unless-stopped
